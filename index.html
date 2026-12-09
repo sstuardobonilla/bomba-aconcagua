@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Primera Compañía de Bomberos de San Felipe — Bomba Aconcagua</title>
+  <meta name="description" content="Primera Compañía de Bomberos de San Felipe 'Bomba Aconcagua'. Abnegación y Constancia desde el 11 de marzo de 1883. Merced 832." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="./img/logo.jpeg" rel="icon" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+  <!-- Barra de progreso de lectura -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Barra flotante de Modo Edición (solo visible al iniciar sesión) -->
+  <div class="admin-bar hidden" id="adminBar">
+    <div class="admin-bar__info">
+      <span class="admin-dot"></span>
+      <strong>Modo Edición Activo</strong>
+      <span class="admin-bar__hint">Edita cualquier sección o exporta data.js para publicar cambios</span>
+    </div>
+    <div class="admin-bar__actions">
+      <button class="btn-admin" id="btnEditSiteInfo">Editar Info General</button>
+      <button class="btn-admin btn-admin--gold" id="btnExportData">Exportar data.js</button>
+      <button class="btn-admin btn-admin--ghost" id="btnResetData">Restaurar</button>
+      <button class="btn-admin btn-admin--danger" id="btnLogout">Cerrar Sesión</button>
+    </div>
+  </div>
+
+  <!-- Navegación Principal -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <a href="#inicio" class="brand">
+        <!-- Escudo Heráldico SVG -->
+        <a href="#inicio" class="brand">
+  <img src="assets/img/logo.jpeg" alt="Escudo Bomba Aconcagua" class="brand__shield" />
+  <div class="brand__text">
+    <span class="brand__title" data-bind="companyName">Bomba Aconcagua</span>
+    <span class="brand__sub">1ª Cía. Bomberos San Felipe</span>
+  </div>
+</a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#unidades">Unidades</a>
+        <a href="#museo">Museo</a>
+        <a href="#noticias">Noticias</a>
+        <a href="#oficialidad">Oficialidad</a>
+        <a href="#bomberos">Bomberos</a>
+        <a href="#donar" class="nav-cta">Donar</a>
+        <button class="btn-lock" id="btnOpenLogin" title="Acceso Oficialidad / Edición" aria-label="Acceso para editar">
+          <span id="lockIcon">🔒</span>
+        </button>
+      </nav>
+
+      <div class="nav-right">
+        <a href="tel:132" class="emergency-badge" title="Emergencias Bomberos">
+          <span class="pulse-dot"></span> 132
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Abrir menú">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="inicio">
+    <canvas id="embersCanvas" aria-hidden="true"></canvas>
+    <div class="hero__overlay"></div>
+    <div class="container hero__content">
+      <div class="hero__badge reveal">
+        <span>Fundada el <strong data-bind="foundedDate">11 de Marzo de 1883</strong></span>
+        <span>•</span>
+        <span data-bind="address">Merced 832, San Felipe</span>
+      </div>
+      <h1 class="hero__title reveal">
+        Primera Compañía de Bomberos<br/>
+        <span class="text-gold" data-bind="companyName">Bomba Aconcagua</span>
+      </h1>
+      <p class="hero__motto reveal">“<span data-bind="motto">Abnegación y Constancia</span>”</p>
+      <p class="hero__desc reveal" data-bind="heroDescription">
+        Más de un siglo protegiendo vidas y patrimonio en el Valle del Aconcagua con vocación voluntaria, disciplina y excelencia operativa.
+      </p>
+      <div class="hero__actions reveal">
+        <a href="#unidades" class="btn btn--primary">Ver Material Mayor</a>
+        <a href="#donar" class="btn btn--gold">Apoyar a la Compañía</a>
+      </div>
+
+      <div class="stats-grid reveal">
+        <div class="stat-card">
+          <span class="stat-card__num" data-counter="143">0</span>
+          <span class="stat-card__label">Años de Historia</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-card__num" data-counter="3">0</span>
+          <span class="stat-card__label">Unidades Activas</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-card__num" id="statFirefighters" data-counter="64">0</span>
+          <span class="stat-card__label">Voluntarios</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-card__num" data-counter="24">0</span>
+          <span class="stat-card__label">Horas de Guardia 365d</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Unidades y Reliquias -->
+  <section class="section" id="unidades">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <span class="eyebrow">Material Mayor y Patrimonio Motorizado</span>
+          <h2>Unidades Operativas y Carros Reliquias</h2>
+        </div>
+        <div class="section-controls">
+          <div class="tabs" id="unitsTabs">
+            <button class="tab active" data-tab="activas">Unidades Activas (B-1, R-1, C-1)</button>
+            <button class="tab" data-tab="reliquias">Carros Reliquias</button>
+          </div>
+          <button class="btn-add-item admin-only hidden" data-section="units">+ Agregar Unidad</button>
+        </div>
+      </div>
+      <div class="cards-grid cards-grid--3" id="unitsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Museo Histórico -->
+  <section class="section section--dark" id="museo">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <span class="eyebrow">Patrimonio desde 1883</span>
+          <h2>Museo Histórico Bomba Aconcagua</h2>
+          <p class="section-lead">Piezas centenarias, uniformes históricos y memoria viva en nuestro cuartel de <strong data-bind="address">Merced 832</strong>.</p>
+        </div>
+        <button class="btn-add-item admin-only hidden" data-section="museum">+ Agregar Pieza</button>
+      </div>
+
+      <div class="timeline reveal" id="museumTimeline"></div>
+      <div class="cards-grid cards-grid--3" id="museumGrid"></div>
+    </div>
+  </section>
+
+  <!-- Noticias -->
+  <section class="section" id="noticias">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <span class="eyebrow">Actualidad Institucional</span>
+          <h2>Noticias y Comunicados</h2>
+        </div>
+        <div class="section-controls">
+          <div class="filter-pills" id="newsFilters">
+            <button class="pill active" data-cat="Todas">Todas</button>
+            <button class="pill" data-cat="Emergencias">Emergencias</button>
+            <button class="pill" data-cat="Institucional">Institucional</button>
+            <button class="pill" data-cat="Comunidad">Comunidad</button>
+          </div>
+          <button class="btn-add-item admin-only hidden" data-section="news">+ Nueva Noticia</button>
+        </div>
+      </div>
+      <div class="cards-grid cards-grid--3" id="newsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Oficialidad -->
+  <section class="section section--dark" id="oficialidad">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <span class="eyebrow">Mando Administrativo y Operativo</span>
+          <h2>Oficialidad de Compañía</h2>
+        </div>
+        <button class="btn-add-item admin-only hidden" data-section="officers">+ Agregar Oficial</button>
+      </div>
+      <div class="cards-grid cards-grid--3" id="officersGrid"></div>
+    </div>
+  </section>
+
+  <!-- Cuerpo de Bomberos -->
+  <section class="section" id="bomberos">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <span class="eyebrow">Escalafón Institucional</span>
+          <h2>Nuestros Bomberos</h2>
+        </div>
+        <button class="btn-add-item admin-only hidden" data-section="firefighters">+ Agregar Voluntario</button>
+      </div>
+
+      <div class="directory-toolbar reveal">
+        <input type="search" id="searchFirefighter" class="input-search" placeholder="Buscar por nombre, rol o número de registro..." />
+        <div class="filter-pills" id="rankFilters">
+          <button class="pill active" data-rank="Todos">Todos</button>
+          <button class="pill" data-rank="Honorario">Honorarios</button>
+          <button class="pill" data-rank="Activo">Activos</button>
+          <button class="pill" data-rank="Aspirante">Aspirantes</button>
+        </div>
+      </div>
+      <div class="cards-grid cards-grid--4" id="firefightersGrid"></div>
+    </div>
+  </section>
+
+  <!-- Donaciones -->
+  <section class="section section--donate" id="donar">
+    <div class="container">
+      <div class="donate-layout reveal">
+        <div class="donate-info">
+          <span class="eyebrow">Apoya el Voluntariado</span>
+          <h2>Tu aporte equipa a quienes te protegen</h2>
+          <p>Somos voluntarios 100% ad honorem. Cada donación se destina directamente a equipos de protección personal (EPP), mantención de carros B-1, R-1 y C-1, y capacitación técnica.</p>
+
+          <div class="bank-card">
+            <div class="bank-card__head">
+              <h3>Transferencia Bancaria Directa</h3>
+              <span class="badge-gold">Cuenta Institucional</span>
+            </div>
+            <ul class="bank-details">
+              <li><span>Titular:</span> <strong data-bind="bankHolder">Primera Compañía de Bomberos de San Felipe</strong></li>
+              <li><span>RUT:</span> <strong data-bind="bankRut">70.001.500-9</strong></li>
+              <li><span>Banco:</span> <strong data-bind="bankName">Banco Scotiabank</strong></li>
+              <li><span>Tipo / N° Cuenta:</span> <strong data-bind="bankAccount">Cuenta Corriente N° 40027285</strong></li>
+              <li><span>Correo comprobante:</span> <strong data-bind="bankEmail">Oficialidadprimerasf@gmail.com</strong></li>
+            </ul>
+            <button class="btn btn--outline btn--full" id="btnCopyBank">Copiar Datos de Transferencia</button>
+          </div>
+        </div>
+
+        <div class="donate-widget">
+          <h3>Simulador de Aporte Solidario (CLP)</h3>
+          <div class="amount-grid" id="amountGrid">
+            <button class="amount-btn" data-amount="5000">$5.000</button>
+            <button class="amount-btn active" data-amount="15000">$15.000</button>
+            <button class="amount-btn" data-amount="30000">$30.000</button>
+            <button class="amount-btn" data-amount="50000">$50.000</button>
+          </div>
+          <label class="field-label" for="customAmount">O ingresa otro monto en pesos chilenos:</label>
+          <input type="number" id="customAmount" class="input-field" value="15000" min="1000" step="1000" />
+
+          <div class="impact-box" id="impactBox">
+            <span class="impact-box__tag">Impacto estimado</span>
+            <p id="impactText">Aporta al mantenimiento preventivo de equipos de respiración autónoma (ERA).</p>
+          </div>
+
+          <input type="text" id="donorName" class="input-field" placeholder="Tu nombre o empresa (opcional)" />
+          <input type="email" id="donorEmail" class="input-field" placeholder="Tu correo para certificado de aporte" />
+          <button class="btn btn--gold btn--full" id="btnDonateSubmit">Confirmar Aporte de $15.000</button>
+          <p class="small-note">Simulación web institucional. Puedes conectar Webpay Plus, Mercado Pago o Flow aquí.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <h3 class="text-gold" data-bind="companyName">Bomba Aconcagua</h3>
+        <p>Primera Compañía de Bomberos de San Felipe.</p>
+        <p class="footer__motto">“<span data-bind="motto">Abnegación y Constancia</span>”</p>
+      </div>
+      <div>
+        <h4>Cuartel</h4>
+        <p data-bind="address">Merced 832, San Felipe, Región de Valparaíso</p>
+        <p>Fundada el <span data-bind="foundedDate">11 de Marzo de 1883</span></p>
+      </div>
+      <div>
+        <h4>Emergencias y Acceso</h4>
+        <p>Central de Alarmas: <strong>132</strong></p>
+        <button class="footer-admin-link" id="btnFooterLogin">Acceso Oficialidad (Editar Sitio)</button>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© <span id="currentYear"></span> Primera Compañía de Bomberos de San Felipe — Bomba Aconcagua.</p>
+    </div>
+  </footer>
+
+  <!-- Modal Detalle (Unidades, Museo, Noticias) -->
+  <div class="modal-backdrop hidden" id="detailModal">
+    <div class="modal-card">
+      <button class="modal-close" data-close="detailModal" aria-label="Cerrar">✕</button>
+      <div id="detailModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Modal Login (Clave de acceso + Contraseña) -->
+  <div class="modal-backdrop hidden" id="loginModal">
+    <div class="modal-card modal-card--sm">
+      <button class="modal-close" data-close="loginModal" aria-label="Cerrar">✕</button>
+      <div class="modal-header-icon">🔐</div>
+      <h3>Acceso a Edición Institucional</h3>
+      <p class="muted">Ingresa la clave de acceso y contraseña autorizadas por la Oficialidad.</p>
+      <form id="loginForm" class="form-stack">
+        <div>
+          <label class="field-label" for="accessKeyInput">Clave de Acceso (ID)</label>
+          <input type="text" id="accessKeyInput" class="input-field" placeholder="Ej: BOMBA-1883" required autocomplete="username" />
+        </div>
+        <div>
+          <label class="field-label" for="passwordInput">Contraseña</label>
+          <input type="password" id="passwordInput" class="input-field" placeholder="••••••••••••" required autocomplete="current-password" />
+        </div>
+        <p class="form-error hidden" id="loginError">Clave de acceso o contraseña incorrectas.</p>
+        <button type="submit" class="btn btn--gold btn--full">Ingresar al Modo Edición</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Editor CRUD Dinámico -->
+  <div class="modal-backdrop hidden" id="editorModal">
+    <div class="modal-card">
+      <button class="modal-close" data-close="editorModal" aria-label="Cerrar">✕</button>
+      <h3 id="editorModalTitle">Editar Elemento</h3>
+      <form id="editorForm" class="form-stack"></form>
+    </div>
+  </div>
+
+  <!-- Contenedor de Notificaciones Toast -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Scripts en orden correcto de dependencias -->
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

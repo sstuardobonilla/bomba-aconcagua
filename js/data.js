@@ -1,0 +1,160 @@
+window.BombaApp = window.BombaApp || {};
+
+window.BombaApp.DEFAULT_DATA = {
+  siteInfo: {
+    companyName: "Bomba Aconcagua",
+    motto: "Abnegación y Constancia",
+    foundedDate: "11 de Marzo de 1883",
+    address: "Merced 832, San Felipe",
+    heroDescription: "Más de un siglo protegiendo vidas y patrimonio en el Valle del Aconcagua con vocación voluntaria, disciplina y excelencia operativa.",
+    bankHolder: "Primera Compañía de Bomberos de San Felipe",
+    bankRut: "70.123.456-7",
+    bankName: "BancoEstado",
+    bankAccount: "Cuenta Corriente N° 225-001883-01",
+    bankEmail: "tesoreria@bombaaconcagua.cl"
+  },
+
+  timeline: [
+    { year: "1883", text: "11 de marzo: Fundación de la Primera Compañía 'Bomba Aconcagua' en San Felipe." },
+    { year: "1912", text: "Incorporación de las primeras bombas mecanizadas y consolidación del cuartel." },
+    { year: "1974", text: "Especialización técnica en rescate vehicular y apoyo estructural en el valle." },
+    { year: "Hoy", text: "Flota moderna B-1, R-1 y C-1 con museo abierto a la comunidad en Merced 832." }
+  ],
+
+  units: [
+    {
+      id: "u-b1",
+      code: "B-1",
+      type: "activas",
+      name: "Carro Bomba B-1",
+      role: "Incendio Estructural y Abastecimiento",
+      year: "2021",
+      specs: "Estanque 4.000 L, bomba 3.000 L/min, cabina para 8 bomberos, torre de iluminación LED.",
+      description: "Unidad principal de primera respuesta ante incendios estructurales urbanos y rurales en San Felipe.",
+      image: "assets/img/b1.jpeg"
+    },
+    {
+      id: "u-r1",
+      code: "R-1",
+      type: "activas",
+      name: "Unidad de Rescate R-1",
+      role: "Rescate Vehicular y Trauma",
+      year: "2019",
+      specs: "Herramientas hidráulicas de extricación a batería, estabilizadores, desfibrilador y camillas.",
+      description: "Equipada para emergencias carreteras de alta energía en rutas del Valle del Aconcagua.",
+      image: "assets/img/r1.jpeg"
+    },
+    {
+      id: "u-c1",
+      code: "C-1",
+      type: "activas",
+      name: "Unidad Comandancia / Apoyo C-1",
+      role: "Puesto de Mando y Logística",
+      year: "2022",
+      specs: "Tracción 4x4, radiocomunicaciones VHF/UHF, dron táctico y equipamiento de puesto de comando.",
+      description: "Coordinación operativa, transporte de oficiales y apoyo logístico en emergencias prolongadas.",
+      image: "assets/img/c1.jpeg"
+    },
+    {
+      id: "u-rel1",
+      code: "REL-1883",
+      type: "reliquias",
+      name: "Bomba a Palanca Centenaria",
+      role: "Reliquia Fundacional",
+      year: "1883",
+      specs: "Accionamiento manual a balancín, cuerpo de bronce y madera restaurada por voluntarios.",
+      description: "Símbolo fundacional de los primeros voluntarios que combatieron incendios a pulso en San Felipe.",
+      image: "assets/img/palanca.jpeg"
+    },
+    {
+      id: "u-rel2",
+      code: "REL-1954",
+      type: "reliquias",
+      name: "Carro Reliquia Clásico 1954",
+      role: "Patrimonio Motorizado",
+      year: "1954",
+      specs: "Motor bencinero clásico en estado operativo para desfiles y ceremonias institucionales.",
+      description: "Participa anualmente en el aniversario del 11 de marzo y actos cívicos de la comuna.",
+      image: "assets/img/vapor.jpeg"
+    }
+  ],
+
+  museum: [
+    {
+      id: "m-1",
+      year: "1883",
+      title: "Acta Fundacional Original",
+      category: "Documentos",
+      description: "Libro de actas manuscrito firmado por los fundadores de la Primera Compañía el 11 de marzo de 1883.",
+      image: ""
+    },
+    {
+      id: "m-2",
+      year: "1905",
+      title: "Cascos de Cuero y Bronce",
+      category: "Equipamiento",
+      description: "Cascos tradicionales con insignia metálica de la 1ª Compañía conservados en vitrina climática.",
+      image: ""
+    },
+    {
+      id: "m-3",
+      year: "1928",
+      title: "Campana de Alarma del Cuartel",
+      category: "Patrimonio",
+      description: "Campana de bronce utilizada para convocar a los voluntarios antes de la instalación de sirenas.",
+      image: ""
+    }
+  ],
+
+  news: [
+    {
+      id: "n-1",
+      title: "Ceremonia de Aniversario: 143 años de Abnegación y Constancia",
+      category: "Institucional",
+      date: "2026-03-11",
+      summary: "Con desfile en Merced 832 y entrega de premios por años de servicio, celebramos un nuevo aniversario junto a la comunidad.",
+      content: "Voluntarios honorarios, activos y aspirantes conmemoraron los 143 años de la Bomba Aconcagua reafirmando el compromiso con San Felipe.",
+      image: ""
+    },
+    {
+      id: "n-2",
+      title: "Ejercicio de Rescate Vehicular con Unidad R-1",
+      category: "Emergencias",
+      date: "2026-05-18",
+      summary: "Jornada de entrenamiento nocturno enfocada en técnicas de extricación rápida y estabilización vehicular.",
+      content: "El personal operativo ejecutó maniobras con herramientas hidráulicas de última generación reduciendo tiempos de respuesta.",
+      image: ""
+    },
+    {
+      id: "n-3",
+      title: "Puertas Abiertas en el Museo Histórico de Merced 832",
+      category: "Comunidad",
+      date: "2026-06-02",
+      summary: "Escuelas y familias de San Felipe recorrieron las vitrinas históricas y conocieron de cerca los carros B-1 y Reliquias.",
+      content: "Más de 300 vecinos participaron en recorridos guiados por bomberos honorarios y aprendieron prevención de incendios domiciliarios.",
+      image: ""
+    }
+  ],
+
+  officers: [
+    { id: "o-1", name: "Nombre por definir", role: "Director", area: "Administrativa", since: "Período 2026" },
+    { id: "o-2", name: "Nombre por definir", role: "Secretario", area: "Administrativa", since: "Período 2026" },
+    { id: "o-3", name: "Nombre por definir", role: "Tesorero", area: "Administrativa", since: "Período 2026" },
+    { id: "o-4", name: "Nombre por definir", role: "Intendente", area: "Administrativa", since: "Período 2026" },
+    { id: "o-5", name: "Nombre por definir", role: "Capitan", area: "Operativa", since: "Período 2026" },
+    { id: "o-6", name: "Nombre por definir", role: "Teniente Primero", area: "Operativa", since: "Período 2026" },
+    { id: "o-1", name: "Nombre por definir", role: "Teniente Segundo", area: "Operativa", since: "Período 2026" },
+    { id: "o-1", name: "Nombre por definir", role: "Tenniente Tercero", area: "Operativa", since: "Período 2026" },
+    { id: "o-1", name: "Nombre por definir", role: "Ayudante de Compañia", area: "Operativa", since: "Período 2026" },
+    
+  ],
+
+  firefighters: [
+    { id: "f-1", name: "Voluntario Ejemplo 1", rank: "Honorario", specialty: "Historia y Protocolo", regNumber: "Reg. 012" },
+    { id: "f-2", name: "Voluntario Ejemplo 2", rank: "Honorario", specialty: "Maquinista B-1", regNumber: "Reg. 025" },
+    { id: "f-3", name: "Voluntario Ejemplo 3", rank: "Activo", specialty: "Rescate Vehicular R-1", regNumber: "Reg. 104" },
+    { id: "f-4", name: "Voluntario Ejemplo 4", rank: "Activo", specialty: "Incendio Estructural", regNumber: "Reg. 118" },
+    { id: "f-5", name: "Voluntario Ejemplo 5", rank: "Activo", specialty: "Operador C-1", regNumber: "Reg. 129" },
+    { id: "f-6", name: "Postulante Ejemplo 6", rank: "Aspirante", specialty: "En Formación Inicial", regNumber: "Asp. 004" }
+  ]
+};

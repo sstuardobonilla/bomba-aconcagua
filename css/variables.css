@@ -1,0 +1,36 @@
+:root {
+  /* Paleta Institucional */
+  --crimson-900: #5c0000;
+  --crimson-700: #8b0000;
+  --crimson-500: #c1121f;
+  --navy-950: #060f1c;
+  --navy-900: #0b192c;
+  --navy-800: #132642;
+  --navy-700: #1d3557;
+  --gold-500: #d4af37;
+  --gold-400: #e8c75e;
+  --gold-soft: rgba(212, 175, 55, 0.14);
+
+  /* Superficies y texto */
+  --bg-light: #f6f7f9;
+  --surface-white: #ffffff;
+  --surface-dark: #102036;
+  --text-dark: #141c27;
+  --text-muted: #5a6778;
+  --text-light: #f2f5f9;
+  --text-light-muted: #b6c2d4;
+  --border-light: rgba(11, 25, 44, 0.1);
+  --border-dark: rgba(255, 255, 255, 0.12);
+
+  /* Tipografía */
+  --font-display: 'Cinzel', Georgia, serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Espaciado y sombras */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --shadow-sm: 0 6px 18px rgba(6, 15, 28, 0.08);
+  --shadow-lg: 0 18px 45px rgba(6, 15, 28, 0.22);
+  --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
