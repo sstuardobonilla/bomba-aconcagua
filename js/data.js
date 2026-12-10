@@ -144,7 +144,7 @@ window.BombaApp.DEFAULT_DATA = {
     { id: "o-5", name: "Juan Carlos Herrera Lillo", role: "Capitan", area: "Operativa", since: "Período 2026", image: "assets/img/oficiales/capitan.jpg" },
     { id: "o-6", name: "Sergio Stuardo Bonilla", role: "Teniente Primero", area: "Operativa", since: "Período 2026", image: "assets/img/oficiales/teniente1.jpg" },
     { id: "o-1", name: "Sebastian Vilos Vilos", role: "Teniente Segundo", area: "Operativa", since: "Período 2026", image: "assets/img/oficiales/teniente2.jpg" },
-    { id: "o-1", name: "Pablo Delgado", role: "Tenniente Tercero", area: "Operativa", since: "Período 2026", image: "assets/img/logo.jpeg" },
+    { id: "o-1", name: "Pablo Delgado", role: "Teniente Tercero", area: "Operativa", since: "Período 2026", image: "assets/img/logo.jpeg" },
     { id: "o-1", name: "Nombre por definir", role: "Ayudante de Compañia", area: "Operativa", since: "Período 2026", image: "assets/img/logo.jpeg" },
     
   ],
