@@ -416,11 +416,15 @@ form.innerHTML = schema.map(f => {
   }
 
   // -- Inicialización --
+  // -- Inicialización --
   document.addEventListener("DOMContentLoaded", async () => {
-    state.data = await App.Storage.loadFromCloud();
+    state.data = App.Storage.load();
     renderAll();
     bindEvents();
     initReveal();
     initEmbers();
+
+    state.data = await App.Storage.loadFromCloud();
+    renderAll();
   });
 })(window.BombaApp);
