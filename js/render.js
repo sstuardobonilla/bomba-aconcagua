@@ -126,22 +126,30 @@ window.BombaApp = window.BombaApp || {};
         </article>
       `).join("") || `<p class="muted">No hay noticias en esta categoría.</p>`;
     },
-
     officers(data) {
-      document.getElementById("officersGrid").innerHTML = data.officers.map(o => `
-        <article class="card">
-          ${adminButtons("officers", o.id)}
-          <div class="card__body">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <span class="card__meta">${esc(o.area)}</span>
-              ${barsSvg(o.bars)}
+      document.getElementById("officersGrid").innerHTML = data.officers.map(o => {
+        const initials = o.name.split(" ").slice(0, 2).map(w => w[0] || "").join("").toUpperCase();
+        return `
+          <article class="card officer-card">
+            ${adminButtons("officers", o.id)}
+            <div class="officer-card__photo">
+              ${o.image
+                ? `<img src="${esc(o.image)}" alt="${esc(o.role)} - ${esc(o.name)}">`
+                : `<div class="officer-card__fallback">${esc(initials || "BA")}</div>`
+              }
+              <span class="card__code">${esc(o.area)}</span>
             </div>
-            <h3 class="card__title">${esc(o.role)}</h3>
-            <p class="card__text"><strong>${esc(o.name)}</strong><br/>${esc(o.since)}</p>
-          </div>
-        </article>
-      `).join("");
+            <div class="card__body">
+              <span class="card__meta">${esc(o.since)}</span>
+              <h3 class="card__title">${esc(o.role)}</h3>
+              <p class="card__text"><strong>${esc(o.name)}</strong></p>
+            </div>
+          </article>
+        `;
+      }).join("");
     },
+
+
 
     firefighters(data, query, rank) {
       const q = query.trim().toLowerCase();

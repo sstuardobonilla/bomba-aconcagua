@@ -121,8 +121,8 @@ window.BombaApp = window.BombaApp || {};
       { key: "role", label: "Cargo (Director, Capitán, Teniente...)" },
       { key: "name", label: "Nombre completo" },
       { key: "area", label: "Área", type: "select", options: ["Operativa", "Administrativa"] },
-      { key: "bars", label: "Cantidad de jinetas (1 a 4)" },
-      { key: "since", label: "Período (ej. Período 2026)" }
+      { key: "since", label: "Período (ej. Período 2026)" },
+      { key: "image", label: "Ruta de foto (ej: assets/img/capitan.jpg)" }
     ],
     firefighters: [
       { key: "name", label: "Nombre del Voluntario" },

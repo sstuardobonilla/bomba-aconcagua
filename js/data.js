@@ -8,10 +8,10 @@ window.BombaApp.DEFAULT_DATA = {
     address: "Merced 832, San Felipe",
     heroDescription: "Más de un siglo protegiendo vidas y patrimonio en el Valle del Aconcagua con vocación voluntaria, disciplina y excelencia operativa.",
     bankHolder: "Primera Compañía de Bomberos de San Felipe",
-    bankRut: "70.123.456-7",
-    bankName: "BancoEstado",
-    bankAccount: "Cuenta Corriente N° 225-001883-01",
-    bankEmail: "tesoreria@bombaaconcagua.cl"
+    bankRut: "70.001.500-9",
+    bankName: "Banco Scotiabank",
+    bankAccount: "Cuenta Corriente N° 40027285",
+    bankEmail: "oficialidadprimerasf@gmail.com"
   },
 
   timeline: [
@@ -137,15 +137,15 @@ window.BombaApp.DEFAULT_DATA = {
   ],
 
   officers: [
-    { id: "o-1", name: "Nombre por definir", role: "Director", area: "Administrativa", since: "Período 2026" },
-    { id: "o-2", name: "Nombre por definir", role: "Secretario", area: "Administrativa", since: "Período 2026" },
-    { id: "o-3", name: "Nombre por definir", role: "Tesorero", area: "Administrativa", since: "Período 2026" },
-    { id: "o-4", name: "Nombre por definir", role: "Intendente", area: "Administrativa", since: "Período 2026" },
-    { id: "o-5", name: "Nombre por definir", role: "Capitan", area: "Operativa", since: "Período 2026" },
-    { id: "o-6", name: "Nombre por definir", role: "Teniente Primero", area: "Operativa", since: "Período 2026" },
-    { id: "o-1", name: "Nombre por definir", role: "Teniente Segundo", area: "Operativa", since: "Período 2026" },
-    { id: "o-1", name: "Nombre por definir", role: "Tenniente Tercero", area: "Operativa", since: "Período 2026" },
-    { id: "o-1", name: "Nombre por definir", role: "Ayudante de Compañia", area: "Operativa", since: "Período 2026" },
+    { id: "o-1", name: "Nombre por definir", role: "Director", area: "Administrativa", since: "Período 2026", image: "assets/img/oficiales/director.jpg" },
+    { id: "o-2", name: "Nombre por definir", role: "Secretario", area: "Administrativa", since: "Período 2026", image: "assets/img/oficiales/secretario.jpg" },
+    { id: "o-3", name: "Nombre por definir", role: "Tesorero", area: "Administrativa", since: "Período 2026", image: "assets/img/oficiales/tesorero.jpg" },
+    { id: "o-4", name: "Nombre por definir", role: "Intendente", area: "Administrativa", since: "Período 2026", image: "assets/img/oficiales/intendente.jpg" },
+    { id: "o-5", name: "Nombre por definir", role: "Capitan", area: "Operativa", since: "Período 2026", image: "assets/img/oficiales/capitan.jpg" },
+    { id: "o-6", name: "Nombre por definir", role: "Teniente Primero", area: "Operativa", since: "Período 2026", image: "assets/img/oficiales/teniente1.jpg" },
+    { id: "o-1", name: "Nombre por definir", role: "Teniente Segundo", area: "Operativa", since: "Período 2026", image: "assets/img/oficiales/teniente2.jpg" },
+    { id: "o-1", name: "Nombre por definir", role: "Tenniente Tercero", area: "Operativa", since: "Período 2026", image: "assets/img/logo.jpeg" },
+    { id: "o-1", name: "Nombre por definir", role: "Ayudante de Compañia", area: "Operativa", since: "Período 2026", image: "assets/img/logo.jpeg" },
     
   ],
 
