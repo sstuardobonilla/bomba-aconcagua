@@ -150,7 +150,7 @@ window.BombaApp.DEFAULT_DATA = {
   ],
 
   firefighters: [
-    { id: "f-1", name: "Voluntario Ejemplo 1", rank: "Honorario", specialty: "Historia y Protocolo", regNumber: "Reg. 012" },
+    { id: "f-1", name: "Arturo Rojas Espinoza", rank: "Honorario", specialty: "Tercer Comandante", },
     { id: "f-2", name: "Voluntario Ejemplo 2", rank: "Honorario", specialty: "Maquinista B-1", regNumber: "Reg. 025" },
     { id: "f-3", name: "Voluntario Ejemplo 3", rank: "Activo", specialty: "Rescate Vehicular R-1", regNumber: "Reg. 104" },
     { id: "f-4", name: "Voluntario Ejemplo 4", rank: "Activo", specialty: "Incendio Estructural", regNumber: "Reg. 118" },
