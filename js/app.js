@@ -415,13 +415,20 @@ form.innerHTML = schema.map(f => {
     });
   }
 
-  // -- Inicialización --
+  
   // -- Inicialización --
   document.addEventListener("DOMContentLoaded", async () => {
     state.data = App.Storage.load();
     renderAll();
     bindEvents();
-    initReveal();
+    if (typeof initScrollReveal === "function") {
+      initScrollReveal();
+    } else {
+      document.querySelectorAll(".reveal").forEach(el => {
+        el.style.opacity = "1";
+        el.style.transform = "none";
+      });
+    }
     initEmbers();
 
     state.data = await App.Storage.loadFromCloud();
