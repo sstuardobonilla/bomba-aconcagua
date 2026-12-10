@@ -1,7 +1,7 @@
 window.BombaApp = window.BombaApp || {};
 window.App = window.BombaApp;
 
-const SUPABASE_URL = "https://scxtdfirhqxliouuouvq.supabase.co";
+const SUPABASE_URL = "https://scxtdfirhqxlioauouvq.supabase.co";
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNjeHRkZmlyaHF4bGlvYXVvdXZxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4NzA3MzEsImV4cCI6MjExMjQ0NjczMX0.vg7YOc3Tr_KKs37Bmzl0DyRTj1ur2aLHftC5rmJL2rI";
 const sb = window.supabase
   ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
