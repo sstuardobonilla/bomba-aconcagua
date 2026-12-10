@@ -143,23 +143,34 @@ window.BombaApp = window.BombaApp || {};
     document.getElementById("editorModalTitle").textContent =
       isSite ? "Editar Información General y Banco" : (id ? "Editar Registro" : "Crear Nuevo Registro");
 
-    form.innerHTML = schema.map(f => {
-      const val = existing[f.key] ?? "";
-      if (f.type === "textarea") {
-        return `<div><label class="field-label">${f.label}</label><textarea name="${f.key}" rows="3" class="input-field">${val}</textarea></div>`;
-      }
-      if (f.type === "select") {
-        const opts = f.options.map(o => `<option value="${o}" ${val === o ? "selected" : ""}>${o}</option>`).join("");
-        return `<div><label class="field-label">${f.label}</label><select name="${f.key}" class="input-field">${opts}</select></div>`;
-      }
-      return `<div><label class="field-label">${f.label}</label><input type="text" name="${f.key}" value="${String(val).replace(/"/g, "&quot;")}" class="input-field" /></div>`;
-    }).join("") + `<button type="submit" class="btn btn--gold btn--full">Guardar Cambios</button>`;
+form.innerHTML = schema.map(f => {
+    const val = existing?.[f.key] ?? "";
+    if (f.type === "textarea") {
+      return `<div><label class="field-label">${f.label}</label><textarea name="${f.key}" rows="3" class="input-field">${val}</textarea></div>`;
+    }
+    if (f.type === "select") {
+      const opts = f.options.map(o => `<option value="${o}" ${val === o ? "selected" : ""}>${o}</option>`).join("");
+      return `<div><label class="field-label">${f.label}</label><select name="${f.key}" class="input-field">${opts}</select></div>`;
+    }
+    if (f.key === "image") {
+      return `<div><label class="field-label">${f.label}</label><input type="file" accept="image/*" class="input-field" data-upload-for="image" /><input type="text" name="image" value="${String(val).replace(/"/g, "&quot;")}" placeholder="O pega una ruta / URL" class="input-field" style="margin-top:6px;" /></div>`;
+    }
+    return `<div><label class="field-label">${f.label}</label><input type="text" name="${f.key}" value="${String(val).replace(/"/g, "&quot;")}" class="input-field" /></div>`;
+  }).join("") + `<button type="submit" class="btn btn--gold btn--full">Guardar Cambios</button>`;
 
-    form.onsubmit = (e) => {
-      e.preventDefault();
-      const fd = new FormData(form);
-      const record = {};
-      schema.forEach(f => { record[f.key] = fd.get(f.key) || ""; });
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    const fd = new FormData(form);
+
+    const fileInput = form.querySelector('input[data-upload-for="image"]');
+    if (fileInput && fileInput.files[0]) {
+      toast("Subiendo imagen...");
+      const publicUrl = await App.Storage.uploadImage(fileInput.files[0]);
+      fd.set("image", publicUrl);
+    }
+
+    const record = {};
+    schema.forEach(f => { record[f.key] = fd.get(f.key) || ""; });
 
       if (isSite) {
         state.data.siteInfo = { ...state.data.siteInfo, ...record };
@@ -170,7 +181,7 @@ window.BombaApp = window.BombaApp || {};
         state.data[section].unshift(record);
       }
 
-      App.Storage.save(state.data);
+      await App.Storage.save(state.data);
       renderAll();
       closeModal("editorModal");
       toast("Cambios guardados correctamente.");
@@ -179,10 +190,10 @@ window.BombaApp = window.BombaApp || {};
     openModal("editorModal");
   }
 
-  function deleteItem(section, id) {
+  async function deleteItem(section, id) {
     if (!confirm("¿Seguro que deseas eliminar este elemento?")) return;
     state.data[section] = state.data[section].filter(item => item.id !== id);
-    App.Storage.save(state.data);
+    await App.Storage.save(state.data);
     renderAll();
     toast("Elemento eliminado.");
   }
@@ -336,6 +347,7 @@ window.BombaApp = window.BombaApp || {};
       const key = document.getElementById("accessKeyInput").value;
       const pass = document.getElementById("passwordInput").value;
       if (App.Auth.login(key, pass)) {
+        sessionStorage.setItem("bomba_admin_pass", pass);
         closeModal("loginModal");
         e.target.reset();
         renderAll();
@@ -350,12 +362,12 @@ window.BombaApp = window.BombaApp || {};
       App.Storage.exportDataJs(state.data);
       toast("Archivo data.js descargado. Reemplázalo en tu carpeta js/.");
     });
-    document.getElementById("btnResetData").addEventListener("click", () => {
+    document.getElementById("btnResetData").addEventListener("click", async () => {
       if (!confirm("¿Restaurar todos los datos originales de fábrica?")) return;
-      state.data = App.Storage.reset();
+      state.data = await App.Storage.reset();
       renderAll();
-      toast("Datos restaurados a valores iniciales.");
-    });
+      toast("Datos restaurados.");
+    }); 
     document.getElementById("btnLogout").addEventListener("click", () => {
       App.Auth.logout();
       renderAll();
@@ -403,11 +415,12 @@ window.BombaApp = window.BombaApp || {};
     });
   }
 
-  // --- Inicialización ---
-  document.addEventListener("DOMContentLoaded", () => {
+  // -- Inicialización --
+  document.addEventListener("DOMContentLoaded", async () => {
+    state.data = await App.Storage.loadFromCloud();
     renderAll();
     bindEvents();
+    initReveal();
     initEmbers();
-    initScrollEffects();
   });
-})(window.BombaApp);
+})(window.App);

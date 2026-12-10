@@ -1,46 +1,66 @@
-window.BombaApp = window.BombaApp || {};
+window.App = window.App || {};
 
-(function (App) {
-  const STORAGE_KEY = "bomba_aconcagua_cms_v1";
+const SUPABASE_URL = "https://scxtdfirhqxliouuouvq.supabase.co";
+const SUPABASE_ANON_KEY = "PEGA_AQUI_TU_PUBLISHABLE_KEY";
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-  function clone(obj) {
-    return JSON.parse(JSON.stringify(obj));
-  }
+App.Storage = {
+  KEY: "bomba_aconcagua_cache_v1",
 
-  App.Storage = {
-    load() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return clone(App.DEFAULT_DATA);
-        return { ...clone(App.DEFAULT_DATA), ...JSON.parse(raw) };
-      } catch (e) {
-        console.warn("No se pudo leer localStorage, usando datos por defecto.", e);
-        return clone(App.DEFAULT_DATA);
-      }
-    },
-
-    save(data) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-    },
-
-    reset() {
-      localStorage.removeItem(STORAGE_KEY);
-      return clone(App.DEFAULT_DATA);
-    },
-
-    exportDataJs(data) {
-      const content =
-        `window.BombaApp = window.BombaApp || {};\n\n` +
-        `window.BombaApp.DEFAULT_DATA = ${JSON.stringify(data, null, 2)};\n`;
-      const blob = new Blob([content], { type: "application/javascript;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "data.js";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
+  load() {
+    try {
+      const raw = localStorage.getItem(this.KEY);
+      return raw ? { ...structuredClone(DEFAULT_DATA), ...JSON.parse(raw) } : structuredClone(DEFAULT_DATA);
+    } catch {
+      return structuredClone(DEFAULT_DATA);
     }
-  };
-})(window.BombaApp);
+  },
+
+  async loadFromCloud() {
+    try {
+      const { data, error } = await sb.from("web_data").select("payload").eq("id", 1).single();
+      if (error || !data?.payload) return this.load();
+      const merged = { ...structuredClone(DEFAULT_DATA), ...data.payload };
+      localStorage.setItem(this.KEY, JSON.stringify(merged));
+      return merged;
+    } catch {
+      return this.load();
+    }
+  },
+
+  async save(data) {
+    localStorage.setItem(this.KEY, JSON.stringify(data));
+    const pass = sessionStorage.getItem("bomba_admin_pass") || "";
+    const { error } = await sb.rpc("save_web_data", { pass, new_payload: data });
+    if (error) {
+      alert("Error al guardar en la nube: " + error.message);
+      throw error;
+    }
+  },
+
+  async uploadImage(file) {
+    const ext = file.name.split(".").pop().toLowerCase();
+    const fileName = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}.${ext}`;
+    const { error } = await sb.storage.from("imagenes").upload(fileName, file);
+    if (error) throw error;
+    const { data } = sb.storage.from("imagenes").getPublicUrl(fileName);
+    return data.publicUrl;
+  },
+
+  exportDataJs(data) {
+    const content = `const DEFAULT_DATA = ${JSON.stringify(data, null, 2)};\n`;
+    const blob = new Blob([content], { type: "application/javascript;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "data.js";
+    a.click();
+    URL.revokeObjectURL(url);
+  },
+
+  async reset() {
+    const fresh = structuredClone(DEFAULT_DATA);
+    await this.save(fresh);
+    return fresh;
+  }
+};
