@@ -423,4 +423,4 @@ form.innerHTML = schema.map(f => {
     initReveal();
     initEmbers();
   });
-})(window.App);
+})(window.BombaApp);

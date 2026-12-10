@@ -1,18 +1,21 @@
-window.App = window.App || {};
+window.BombaApp = window.BombaApp || {};
+window.App = window.BombaApp;
 
 const SUPABASE_URL = "https://scxtdfirhqxliouuouvq.supabase.co";
 const SUPABASE_ANON_KEY = "https://scxtdfirhqxlioauouvq.supabase.co/rest/v1/";
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-App.Storage = {
+BombaApp.Storage = {
   KEY: "bomba_aconcagua_cache_v1",
 
   load() {
     try {
       const raw = localStorage.getItem(this.KEY);
-      return raw ? { ...structuredClone(DEFAULT_DATA), ...JSON.parse(raw) } : structuredClone(DEFAULT_DATA);
+      return raw
+        ? { ...structuredClone(BombaApp.DEFAULT_DATA), ...JSON.parse(raw) }
+        : structuredClone(BombaApp.DEFAULT_DATA);
     } catch {
-      return structuredClone(DEFAULT_DATA);
+      return structuredClone(BombaApp.DEFAULT_DATA);
     }
   },
 
@@ -20,7 +23,7 @@ App.Storage = {
     try {
       const { data, error } = await sb.from("web_data").select("payload").eq("id", 1).single();
       if (error || !data?.payload) return this.load();
-      const merged = { ...structuredClone(DEFAULT_DATA), ...data.payload };
+      const merged = { ...structuredClone(BombaApp.DEFAULT_DATA), ...data.payload };
       localStorage.setItem(this.KEY, JSON.stringify(merged));
       return merged;
     } catch {
@@ -48,7 +51,7 @@ App.Storage = {
   },
 
   exportDataJs(data) {
-    const content = `const DEFAULT_DATA = ${JSON.stringify(data, null, 2)};\n`;
+    const content = `window.BombaApp = window.BombaApp || {};\n\nwindow.BombaApp.DEFAULT_DATA = ${JSON.stringify(data, null, 2)};\n`;
     const blob = new Blob([content], { type: "application/javascript;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -59,7 +62,7 @@ App.Storage = {
   },
 
   async reset() {
-    const fresh = structuredClone(DEFAULT_DATA);
+    const fresh = structuredClone(BombaApp.DEFAULT_DATA);
     await this.save(fresh);
     return fresh;
   }
