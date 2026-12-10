@@ -48,10 +48,10 @@ window.BombaApp.DEFAULT_DATA = {
       id: "u-c1",
       code: "C-1",
       type: "activas",
-      name: "Unidad Comandancia / Apoyo C-1",
-      role: "Puesto de Mando y Logística",
+      name: "Unidad de Aire y Logística C-1",
+      role: "Logística",
       year: "2022",
-      specs: "Tracción 4x4, radiocomunicaciones VHF/UHF, dron táctico y equipamiento de puesto de comando.",
+      specs: "Unidad especializada en recarga de Cilindros de Aire para el control de incendios.",
       description: "Coordinación operativa, transporte de oficiales y apoyo logístico en emergencias prolongadas.",
       image: "assets/img/c1.jpeg"
     },
@@ -70,10 +70,10 @@ window.BombaApp.DEFAULT_DATA = {
       id: "u-rel2",
       code: "REL-1954",
       type: "reliquias",
-      name: "Carro Reliquia Clásico 1954",
+      name: "Bomba a Vapor",
       role: "Patrimonio Motorizado",
-      year: "1954",
-      specs: "Motor bencinero clásico en estado operativo para desfiles y ceremonias institucionales.",
+      year: "1902",
+      specs: "Bomba a vapor de diseño clásico, utilizada en los primeros años de la historia de la Compañía.",
       description: "Participa anualmente en el aniversario del 11 de marzo y actos cívicos de la comuna.",
       image: "assets/img/vapor.jpeg"
     }
