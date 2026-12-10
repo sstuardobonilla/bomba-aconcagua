@@ -1,7 +1,7 @@
 window.App = window.App || {};
 
 const SUPABASE_URL = "https://scxtdfirhqxliouuouvq.supabase.co";
-const SUPABASE_ANON_KEY = "PEGA_AQUI_TU_PUBLISHABLE_KEY";
+const SUPABASE_ANON_KEY = "https://scxtdfirhqxlioauouvq.supabase.co/rest/v1/";
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 App.Storage = {
