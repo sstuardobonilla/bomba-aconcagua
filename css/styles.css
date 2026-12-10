@@ -899,3 +899,13 @@ body.is-admin .navbar {
   display: grid;
   place-items: center;
 }
+#unidades .admin-only,
+#museo .admin-only,
+#oficialidad .admin-only,
+#bomberos .admin-only,
+#unidades .card-admin-actions,
+#museo .card-admin-actions,
+#oficialidad .card-admin-actions,
+#bomberos .card-admin-actions {
+  display: none !important;
+}

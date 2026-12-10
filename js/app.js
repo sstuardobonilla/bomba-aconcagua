@@ -133,69 +133,124 @@ window.BombaApp = window.BombaApp || {};
   };
 
   function openEditor(section, id = null) {
-    const schema = SCHEMAS[section];
+    // Bloquea cualquier edición fuera de Noticias
+    if (section !== "news") return;
+
     const form = document.getElementById("editorForm");
-    const isSite = section === "siteInfo";
-    const existing = isSite
-      ? state.data.siteInfo
-      : (id ? state.data[section].find(item => item.id === id) : {});
+    const existing = id ? state.data.news.find(item => item.id === id) : null;
 
-    document.getElementById("editorModalTitle").textContent =
-      isSite ? "Editar Información General y Banco" : (id ? "Editar Registro" : "Crear Nuevo Registro");
+    document.getElementById("editorModalTitle").textContent = existing
+      ? "Editar Noticia"
+      : "Nueva Noticia";
 
-form.innerHTML = schema.map(f => {
-    const val = existing?.[f.key] ?? "";
-    if (f.type === "textarea") {
-      return `<div><label class="field-label">${f.label}</label><textarea name="${f.key}" rows="3" class="input-field">${val}</textarea></div>`;
-    }
-    if (f.type === "select") {
-      const opts = f.options.map(o => `<option value="${o}" ${val === o ? "selected" : ""}>${o}</option>`).join("");
-      return `<div><label class="field-label">${f.label}</label><select name="${f.key}" class="input-field">${opts}</select></div>`;
-    }
-    if (f.key === "image") {
-      return `<div><label class="field-label">${f.label}</label><input type="file" accept="image/*" class="input-field" data-upload-for="image" /><input type="text" name="image" value="${String(val).replace(/"/g, "&quot;")}" placeholder="O pega una ruta / URL" class="input-field" style="margin-top:6px;" /></div>`;
-    }
-    return `<div><label class="field-label">${f.label}</label><input type="text" name="${f.key}" value="${String(val).replace(/"/g, "&quot;")}" class="input-field" /></div>`;
-  }).join("") + `<button type="submit" class="btn btn--gold btn--full">Guardar Cambios</button>`;
+    const validExistingImg =
+      existing?.image && !existing.image.includes("drive.google.com")
+        ? existing.image
+        : "";
 
-  form.onsubmit = async (e) => {
-    e.preventDefault();
-    const fd = new FormData(form);
+    form.innerHTML = `
+      <div>
+        <label class="field-label">Título</label>
+        <input type="text" name="title" value="${String(existing?.title || "").replace(/"/g, "&quot;")}" class="input-field" required />
+      </div>
+      <div>
+        <label class="field-label">Categoría</label>
+        <select name="category" class="input-field">
+          <option value="Emergencias" ${existing?.category === "Emergencias" ? "selected" : ""}>Emergencias</option>
+          <option value="Institucional" ${existing?.category === "Institucional" ? "selected" : ""}>Institucional</option>
+          <option value="Comunidad" ${existing?.category === "Comunidad" ? "selected" : ""}>Comunidad</option>
+        </select>
+      </div>
+      <div>
+        <label class="field-label">Fecha</label>
+        <input type="date" name="date" value="${existing?.date || new Date().toISOString().slice(0, 10)}" class="input-field" required />
+      </div>
+      <div>
+        <label class="field-label">Fotografía (desde celular o computador)</label>
+        <input type="file" accept="image/*" class="input-field" id="newsImageInput" ${existing ? "" : "required"} />
+        <div id="newsImagePreviewBox" style="margin-top:8px; ${validExistingImg ? "" : "display:none;"}">
+          <img id="newsImagePreview" src="${validExistingImg}" alt="Vista previa" style="width:100%; max-height:180px; object-fit:cover; border-radius:8px;" />
+        </div>
+      </div>
+      <div>
+        <label class="field-label">Resumen</label>
+        <textarea name="summary" rows="3" class="input-field" required>${existing?.summary || ""}</textarea>
+      </div>
+      <div>
+        <label class="field-label">Contenido completo</label>
+        <textarea name="content" rows="4" class="input-field">${existing?.content || ""}</textarea>
+      </div>
+      <button type="submit" class="btn btn--gold btn--full">Publicar Noticia</button>
+    `;
 
-    const fileInput = form.querySelector('input[data-upload-for="image"]');
-    if (fileInput && fileInput.files[0]) {
-      toast("Subiendo imagen...");
-      const publicUrl = await App.Storage.uploadImage(fileInput.files[0]);
-      fd.set("image", publicUrl);
-    }
+    // Vista previa inmediata al seleccionar foto en celular o PC
+    const fileInput = document.getElementById("newsImageInput");
+    const previewBox = document.getElementById("newsImagePreviewBox");
+    const previewImg = document.getElementById("newsImagePreview");
 
-    const record = {};
-    schema.forEach(f => { record[f.key] = fd.get(f.key) || ""; });
-
-      if (isSite) {
-        state.data.siteInfo = { ...state.data.siteInfo, ...record };
-      } else if (id) {
-        state.data[section] = state.data[section].map(item => item.id === id ? { ...item, ...record } : item);
-      } else {
-        record.id = `${section[0]}-${Date.now()}`;
-        state.data[section].unshift(record);
+    fileInput.onchange = () => {
+      const file = fileInput.files && fileInput.files[0];
+      if (file) {
+        previewImg.src = URL.createObjectURL(file);
+        previewBox.style.display = "block";
       }
-
-      await App.Storage.save(state.data);
-      renderAll();
-      closeModal("editorModal");
-      toast("Cambios guardados correctamente.");
     };
 
-    openModal("editorModal");
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      const submitBtn = form.querySelector('button[type="submit"]');
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Subiendo fotografía...";
+
+      try {
+        const fd = new FormData(form);
+        let imageUrl = validExistingImg;
+
+        if (fileInput.files && fileInput.files[0]) {
+          imageUrl = await App.Storage.uploadImage(fileInput.files[0]);
+        }
+
+        submitBtn.textContent = "Guardando noticia...";
+
+        const newsItem = {
+          id: id || "news-" + Date.now(),
+          title: fd.get("title"),
+          category: fd.get("category"),
+          date: fd.get("date"),
+          summary: fd.get("summary"),
+          content: fd.get("content") || fd.get("summary"),
+          image: imageUrl
+        };
+
+        if (existing) {
+          state.data.news = state.data.news.map(n => (n.id === id ? newsItem : n));
+        } else {
+          state.data.news.unshift(newsItem);
+        }
+
+        await App.Storage.save(state.data);
+        renderAll();
+        document.getElementById("editorModal").classList.add("hidden");
+        toast("Noticia publicada correctamente.");
+      } catch (err) {
+        console.error(err);
+        alert("Error al subir la fotografía: " + (err.message || err));
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Publicar Noticia";
+      }
+    };
+
+    document.getElementById("editorModal").classList.remove("hidden");
   }
 
   async function deleteItem(section, id) {
-    if (!confirm("¿Seguro que deseas eliminar este elemento?")) return;
-    state.data[section] = state.data[section].filter(item => item.id !== id);
+    if (section !== "news") return;
+    if (!confirm("¿Seguro que deseas eliminar esta noticia?")) return;
+    state.data.news = state.data.news.filter(item => item.id !== id);
     await App.Storage.save(state.data);
     renderAll();
-    toast("Elemento eliminado.");
+    toast("Noticia eliminada.");
   }
 
   // --- Animación de brasas en el Hero ---

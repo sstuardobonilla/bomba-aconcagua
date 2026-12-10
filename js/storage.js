@@ -44,9 +44,12 @@ BombaApp.Storage = {
   },
 
   async uploadImage(file) {
-    const ext = file.name.split(".").pop().toLowerCase();
+    const ext = (file.name.split(".").pop() || "jpg").toLowerCase();
     const fileName = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}.${ext}`;
-    const { error } = await sb.storage.from("IMAGENES").upload(fileName, file);
+    const { error } = await sb.storage.from("IMAGENES").upload(fileName, file, {
+      cacheControl: "3600",
+      upsert: false
+    });
     if (error) throw error;
     const { data } = sb.storage.from("IMAGENES").getPublicUrl(fileName);
     return data.publicUrl;
