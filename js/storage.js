@@ -2,8 +2,10 @@ window.BombaApp = window.BombaApp || {};
 window.App = window.BombaApp;
 
 const SUPABASE_URL = "https://scxtdfirhqxliouuouvq.supabase.co";
-const SUPABASE_ANON_KEY = "https://scxtdfirhqxlioauouvq.supabase.co/rest/v1/";
-const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const SUPABASE_ANON_KEY = "sb_publishable_4bZC-4DwIxJUfsL6WW5tNQ_TdO0i1v5";
+const sb = window.supabase
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+  : null;
 
 BombaApp.Storage = {
   KEY: "bomba_aconcagua_cache_v1",
