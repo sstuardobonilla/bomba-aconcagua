@@ -137,14 +137,14 @@ window.BombaApp.DEFAULT_DATA = {
   ],
 
   officers: [
-    { id: "o-1", name: "Nombre por definir", role: "Director", area: "Administrativa", since: "Período 2026", image: "assets/img/oficiales/director.jpg" },
-    { id: "o-2", name: "Nombre por definir", role: "Secretario", area: "Administrativa", since: "Período 2026", image: "assets/img/oficiales/secretario.jpg" },
-    { id: "o-3", name: "Nombre por definir", role: "Tesorero", area: "Administrativa", since: "Período 2026", image: "assets/img/oficiales/tesorero.jpg" },
-    { id: "o-4", name: "Nombre por definir", role: "Intendente", area: "Administrativa", since: "Período 2026", image: "assets/img/oficiales/intendente.jpg" },
-    { id: "o-5", name: "Nombre por definir", role: "Capitan", area: "Operativa", since: "Período 2026", image: "assets/img/oficiales/capitan.jpg" },
-    { id: "o-6", name: "Nombre por definir", role: "Teniente Primero", area: "Operativa", since: "Período 2026", image: "assets/img/oficiales/teniente1.jpg" },
-    { id: "o-1", name: "Nombre por definir", role: "Teniente Segundo", area: "Operativa", since: "Período 2026", image: "assets/img/oficiales/teniente2.jpg" },
-    { id: "o-1", name: "Nombre por definir", role: "Tenniente Tercero", area: "Operativa", since: "Período 2026", image: "assets/img/logo.jpeg" },
+    { id: "o-1", name: "Hernan Herrera Caballero", role: "Director", area: "Administrativa", since: "Período 2026", image: "assets/img/oficiales/director.jpg" },
+    { id: "o-2", name: "Carlos Dominguez Contreras", role: "Secretario", area: "Administrativa", since: "Período 2026", image: "assets/img/oficiales/secretario.jpg" },
+    { id: "o-3", name: "Raul Astorga Donoso", role: "Tesorero", area: "Administrativa", since: "Período 2026", image: "assets/img/oficiales/tesorero.jpg" },
+    { id: "o-4", name: "Jorge Miranda Nuñez", role: "Intendente", area: "Administrativa", since: "Período 2026", image: "assets/img/oficiales/intendente.jpg" },
+    { id: "o-5", name: "Juan Carlos Herrera Lillo", role: "Capitan", area: "Operativa", since: "Período 2026", image: "assets/img/oficiales/capitan.jpg" },
+    { id: "o-6", name: "Sergio Stuardo Bonilla", role: "Teniente Primero", area: "Operativa", since: "Período 2026", image: "assets/img/oficiales/teniente1.jpg" },
+    { id: "o-1", name: "Sebastian Vilos Vilos", role: "Teniente Segundo", area: "Operativa", since: "Período 2026", image: "assets/img/oficiales/teniente2.jpg" },
+    { id: "o-1", name: "Pablo Delgado", role: "Tenniente Tercero", area: "Operativa", since: "Período 2026", image: "assets/img/logo.jpeg" },
     { id: "o-1", name: "Nombre por definir", role: "Ayudante de Compañia", area: "Operativa", since: "Período 2026", image: "assets/img/logo.jpeg" },
     
   ],
