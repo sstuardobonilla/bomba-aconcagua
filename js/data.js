@@ -137,15 +137,15 @@ window.BombaApp.DEFAULT_DATA = {
   ],
 
   officers: [
-    { id: "o-1", name: "Hernan Herrera Caballero", role: "Director", area: "Administrativa", since: "Período 2026", image: "assets/img/oficiales/director.jpg" },
-    { id: "o-2", name: "Eymar Aguirre Muñoz", role: "Secretario", area: "Administrativa", since: "Período 2026", image: "assets/img/logo.jpeg" },
-    { id: "o-3", name: "Raul Astorga Donoso", role: "Tesorero", area: "Administrativa", since: "Período 2026", image: "assets/img/oficiales/tesorero.jpg" },
-    { id: "o-4", name: "Carlos Dominguez Contreras", role: "Intendente", area: "Administrativa", since: "Período 2026", image: "assets/img/oficiales/intendente.jpg" },
-    { id: "o-5", name: "Francisco Lillo Ramirez", role: "Capitan", area: "Operativa", since: "Período 2026", image: "assets/img/oficiales/capitan.jpg" },
-    { id: "o-6", name: "Bruno Victoriano Ibarra", role: "Teniente Primero", area: "Operativa", since: "Período 2026", image: "assets/img/oficiales/teniente1.jpg" },
-    { id: "o-1", name: "Gabriel Fuentes Lipan", role: "Teniente Segundo", area: "Operativa", since: "Período 2026", image: "assets/img/oficiales/teniente2.jpg" },
-    { id: "o-1", name: "Pablo Delgado Poblete", role: "Teniente Tercero", area: "Operativa", since: "Período 2026", image: "assets/img/logo.jpeg" },
-    { id: "o-1", name: "Manuel Ahumada Contador", role: "Ayudante de Compañia", area: "Operativa", since: "Período 2026", image: "assets/img/oficiales/ayudante.jpg" },
+    { id: "o-1", name: "Hernan Herrera Caballero", role: "Director", area: "Administrativa", since: "Período 2027", image: "assets/img/oficiales/director.jpg" },
+    { id: "o-2", name: "Eymar Aguirre Muñoz", role: "Secretario", area: "Administrativa", since: "Período 2027", image: "assets/img/logo.jpeg" },
+    { id: "o-3", name: "Raul Astorga Donoso", role: "Tesorero", area: "Administrativa", since: "Período 2027", image: "assets/img/oficiales/tesorero.jpg" },
+    { id: "o-4", name: "Carlos Dominguez Contreras", role: "Intendente", area: "Administrativa", since: "Período 2027", image: "assets/img/oficiales/intendente.jpg" },
+    { id: "o-5", name: "Francisco Lillo Ramirez", role: "Capitan", area: "Operativa", since: "Período 2027", image: "assets/img/oficiales/capitan.jpg" },
+    { id: "o-6", name: "Bruno Victoriano Ibarra", role: "Teniente Primero", area: "Operativa", since: "Período 2027", image: "assets/img/oficiales/teniente1.jpg" },
+    { id: "o-1", name: "Gabriel Fuentes Lipan", role: "Teniente Segundo", area: "Operativa", since: "Período 2027", image: "assets/img/oficiales/teniente2.jpg" },
+    { id: "o-1", name: "Pablo Delgado Poblete", role: "Teniente Tercero", area: "Operativa", since: "Período 2027", image: "assets/img/logo.jpeg" },
+    { id: "o-1", name: "Manuel Ahumada Contador", role: "Ayudante de Compañia", area: "Operativa", since: "Período 2027", image: "assets/img/oficiales/ayudante.jpg" },
     
   ],
 
