@@ -98,11 +98,11 @@ window.BombaApp.DEFAULT_DATA = {
     },
     {
       id: "m-3",
-      year: "1928",
-      title: "Campana de Alarma del Cuartel",
+      year: "1883",
+      title: "Primer Estandarte de la Primera Compañía, Tejido con hilo de oro y seda",
       category: "Patrimonio",
-      description: "Campana de bronce utilizada para convocar a los voluntarios antes de la instalación de sirenas.",
-      image: ""
+      description: "Primer estandarte de la primera compañía de bomberos, tejido con hilo de oro y seda por las monjitas de Sagrado Corazón.",
+      image: "assets/img/Museo/estandarte.jpeg"
     }
   ],
 
