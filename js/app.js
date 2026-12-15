@@ -485,6 +485,7 @@ window.BombaApp = window.BombaApp || {};
     }
     initEmbers();
 
+    await App.Auth.init();
     state.data = await App.Storage.loadFromCloud();
     renderAll();
   });
