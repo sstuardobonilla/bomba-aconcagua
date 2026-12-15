@@ -7,6 +7,7 @@ const sb = window.supabase
   ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
   : null;
 
+  BombaApp.sb = sb;
 BombaApp.Storage = {
   KEY: "bomba_aconcagua_cache_v1",
 

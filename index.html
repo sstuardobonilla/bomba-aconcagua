@@ -290,23 +290,23 @@
     </div>
   </div>
 
-  <!-- Modal Login (Clave de acceso + Contraseña) -->
+  <!-- Modal Login (Correo + Contraseña) -->
   <div class="modal-backdrop hidden" id="loginModal">
     <div class="modal-card modal-card--sm">
-      <button class="modal-close" data-close="loginModal" aria-label="Cerrar">✕</button>
+      <button class="modal-close" data-close="loginModal" aria-label="Cerrar">×</button>
       <div class="modal-header-icon">🔐</div>
       <h3>Acceso a Edición Institucional</h3>
-      <p class="muted">Ingresa la clave de acceso y contraseña autorizadas por la Oficialidad.</p>
+      <p class="muted">Ingresa el correo electrónico y la contraseña autorizados por la Oficialidad.</p>
       <form id="loginForm" class="form-stack">
         <div>
-          <label class="field-label" for="accessKeyInput">Clave de Acceso (ID)</label>
-          <input type="text" id="accessKeyInput" class="input-field" placeholder="Ej: BOMBA-1883" required autocomplete="username" />
+          <label class="field-label" for="accessKeyInput">Correo electrónico</label>
+          <input type="email" id="accessKeyInput" class="input-field" placeholder="admin@bombaaconcagua.cl" required autocomplete="email" />
         </div>
         <div>
           <label class="field-label" for="passwordInput">Contraseña</label>
           <input type="password" id="passwordInput" class="input-field" placeholder="••••••••••••" required autocomplete="current-password" />
         </div>
-        <p class="form-error hidden" id="loginError">Clave de acceso o contraseña incorrectas.</p>
+        <p class="form-error hidden" id="loginError">Correo electrónico o contraseña incorrectos.</p>
         <button type="submit" class="btn btn--gold btn--full">Ingresar al Modo Edición</button>
       </form>
     </div>

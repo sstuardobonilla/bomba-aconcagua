@@ -3,33 +3,41 @@ window.BombaApp = window.BombaApp || {};
 (function (App) {
   const SESSION_KEY = "bomba_aconcagua_admin_session";
 
-  // =======================================================================
-  // CONFIGURACIÓN DE CREDENCIALES (Cámbialas antes de publicar tu sitio)
-  // Clave de acceso por defecto: BOMBA-1883
-  // Contraseña por defecto:      Aconcagua#1883
-  // =======================================================================
-  const CREDENTIALS = {
-    accessKey: "BOMBA-1883",
-    password: "Aconcagua#1883"
-  };
-
   App.Auth = {
+    async init() {
+      if (!App.sb) return false;
+      const { data } = await App.sb.auth.getSession();
+      if (data?.session) {
+        sessionStorage.setItem(SESSION_KEY, "active");
+        return true;
+      }
+      sessionStorage.removeItem(SESSION_KEY);
+      return false;
+    },
+
     isAuthenticated() {
       return sessionStorage.getItem(SESSION_KEY) === "active";
     },
 
-    login(accessKey, password) {
-      const validKey = accessKey.trim().toUpperCase() === CREDENTIALS.accessKey.toUpperCase();
-      const validPass = password === CREDENTIALS.password;
-      if (validKey && validPass) {
-        sessionStorage.setItem(SESSION_KEY, "active");
-        return true;
+    async login(email, password) {
+      if (!App.sb) return false;
+      const { data, error } = await App.sb.auth.signInWithPassword({
+        email: email.trim(),
+        password
+      });
+      if (error || !data?.session) {
+        sessionStorage.removeItem(SESSION_KEY);
+        return false;
       }
-      return false;
+      sessionStorage.setItem(SESSION_KEY, "active");
+      return true;
     },
 
-    logout() {
+    async logout() {
       sessionStorage.removeItem(SESSION_KEY);
+      if (App.sb) {
+        await App.sb.auth.signOut();
+      }
     }
   };
 })(window.BombaApp);

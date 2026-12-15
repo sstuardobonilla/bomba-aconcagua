@@ -397,12 +397,11 @@ window.BombaApp = window.BombaApp || {};
     document.getElementById("btnOpenLogin").addEventListener("click", openLoginAction);
     document.getElementById("btnFooterLogin").addEventListener("click", openLoginAction);
 
-    document.getElementById("loginForm").addEventListener("submit", e => {
+    document.getElementById("loginForm").addEventListener("submit", async e => {
       e.preventDefault();
-      const key = document.getElementById("accessKeyInput").value;
+      const email = document.getElementById("accessKeyInput").value;
       const pass = document.getElementById("passwordInput").value;
-      if (App.Auth.login(key, pass)) {
-        sessionStorage.setItem("bomba_admin_pass", pass);
+      if (await App.Auth.login(email, pass)) {
         closeModal("loginModal");
         e.target.reset();
         renderAll();
