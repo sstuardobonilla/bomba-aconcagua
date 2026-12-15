@@ -61,11 +61,17 @@ window.BombaApp = window.BombaApp || {};
         <div class="impact-box"><span class="impact-box__tag">Especificaciones Técnicas</span><p>${item.specs}</p></div>
       `;
     } else if (section === "museum") {
+      const imageHTML = item.image
+        ? `<a href="${item.image}" target="_blank" rel="noopener" title="Abrir imagen en tamaño completo">
+             <img src="${item.image}" alt="${item.title}" class="detail-modal-image" />
+           </a>`
+        : "";
       body.innerHTML = `
-        <span class="eyebrow">${item.category} • Año ${item.year}</span>
+        ${imageHTML}
+        <span class="eyebrow">${item.category} · Año ${item.year}</span>
         <h2 style="font-family:var(--font-display);margin:8px 0;">${item.title}</h2>
         <p>${item.description}</p>
-        <p class="muted" style="margin-top:14px;">Exhibición permanente en Cuartel Bomba Aconcagua, ${state.data.siteInfo.address}.</p>
+        <p class="muted" style="margin-top:14px;">Exhibición permanente en Cuartel General.</p>
       `;
     } else if (section === "news") {
       body.innerHTML = `
