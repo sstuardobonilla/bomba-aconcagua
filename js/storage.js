@@ -27,23 +27,27 @@ BombaApp.Storage = {
   async loadFromCloud() {
     try {
       const { data, error } = await sb.from("web_data").select("payload").eq("id", 1).single();
-      if (error || !data?.payload) return this.load();
-      const cloudNews = data.payload.news ? { news: data.payload.news } : {};
+      if (error) {
+        console.error("Error leyendo noticias desde Supabase:", error.message);
+        return this.load();
+      }
+      const cloudNews = data?.payload?.news ? { news: data.payload.news } : { news: [] };
       localStorage.setItem(this.KEY, JSON.stringify(cloudNews));
       return { ...structuredClone(BombaApp.DEFAULT_DATA), ...cloudNews };
-    } catch {
+    } catch (err) {
+      console.error("Fallo de conexión con Supabase:", err);
       return this.load();
     }
   },
 
   async save(data) {
     const cloudOnly = { news: data.news };
-    localStorage.setItem(this.KEY, JSON.stringify(cloudOnly));
     const { error } = await sb.rpc("save_web_data", { pass: "", new_payload: cloudOnly });
     if (error) {
-      alert("Error al guardar en la nube: " + error.message);
+      alert("No se pudo publicar en la nube: " + error.message);
       throw error;
     }
+    localStorage.setItem(this.KEY, JSON.stringify(cloudOnly));
   },
 
   async uploadImage(file) {
