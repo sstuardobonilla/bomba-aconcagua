@@ -14,9 +14,11 @@ BombaApp.Storage = {
   load() {
     try {
       const raw = localStorage.getItem(this.KEY);
-      return raw
-        ? { ...structuredClone(BombaApp.DEFAULT_DATA), ...JSON.parse(raw) }
-        : structuredClone(BombaApp.DEFAULT_DATA);
+      const parsed = raw ? JSON.parse(raw) : {};
+      return {
+        ...structuredClone(BombaApp.DEFAULT_DATA),
+        ...(parsed.news ? { news: parsed.news } : {})
+      };
     } catch {
       return structuredClone(BombaApp.DEFAULT_DATA);
     }
@@ -26,18 +28,18 @@ BombaApp.Storage = {
     try {
       const { data, error } = await sb.from("web_data").select("payload").eq("id", 1).single();
       if (error || !data?.payload) return this.load();
-      const merged = { ...structuredClone(BombaApp.DEFAULT_DATA), ...data.payload };
-      localStorage.setItem(this.KEY, JSON.stringify(merged));
-      return merged;
+      const cloudNews = data.payload.news ? { news: data.payload.news } : {};
+      localStorage.setItem(this.KEY, JSON.stringify(cloudNews));
+      return { ...structuredClone(BombaApp.DEFAULT_DATA), ...cloudNews };
     } catch {
       return this.load();
     }
   },
 
   async save(data) {
-    localStorage.setItem(this.KEY, JSON.stringify(data));
-    const pass = sessionStorage.getItem("bomba_admin_pass") || "";
-    const { error } = await sb.rpc("save_web_data", { pass, new_payload: data });
+    const cloudOnly = { news: data.news };
+    localStorage.setItem(this.KEY, JSON.stringify(cloudOnly));
+    const { error } = await sb.rpc("save_web_data", { pass: "", new_payload: cloudOnly });
     if (error) {
       alert("Error al guardar en la nube: " + error.message);
       throw error;
