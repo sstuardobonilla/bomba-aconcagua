@@ -91,10 +91,10 @@ window.BombaApp.DEFAULT_DATA = {
     {
       id: "m-2",
       year: "1905",
-      title: "Cascos de Cuero y Bronce",
-      category: "Equipamiento",
-      description: "Cascos tradicionales con insignia metálica de la 1ª Compañía conservados en vitrina climática.",
-      image: ""
+      title: "Antiguo Cuartel de la Primera Compañia",
+      category: "Antiguo Cuartel",
+      description: "Antiguo cuartel donde se desarrollaron las actividades de la primera compañía de bomberos, contaba con un campanario para alertar a los voluntarios y un patio de maniobras para los carros a vapor y a palanca.",
+      image: "assets/img/Museo/cuartel.jpeg"
     },
     {
       id: "m-3",
