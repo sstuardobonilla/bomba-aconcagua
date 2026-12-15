@@ -28,8 +28,8 @@ window.BombaApp.DEFAULT_DATA = {
       type: "activas",
       name: "Carro Bomba B-1",
       role: "Incendio Estructural y Abastecimiento",
-      year: "2021",
-      specs: "Estanque 4.000 L, bomba 3.000 L/min, cabina para 8 bomberos, torre de iluminación LED.",
+      year: "2010",
+      specs: "Estanque 5.000 L, cabina para 8 bomberos.",
       description: "Unidad principal de primera respuesta ante incendios estructurales urbanos y rurales en San Felipe.",
       image: "assets/img/b1.jpeg"
     },
@@ -39,9 +39,9 @@ window.BombaApp.DEFAULT_DATA = {
       type: "activas",
       name: "Unidad de Rescate R-1",
       role: "Rescate Vehicular y Trauma",
-      year: "2019",
+      year: "2015",
       specs: "Herramientas hidráulicas de extricación a batería, estabilizadores, desfibrilador y camillas.",
-      description: "Equipada para emergencias carreteras de alta energía en rutas del Valle del Aconcagua.",
+      description: "Unidad especializada en rescate vehicular y atención de trauma en emergencias.",
       image: "assets/img/r1.jpeg"
     },
     {
@@ -82,11 +82,11 @@ window.BombaApp.DEFAULT_DATA = {
   museum: [
     {
       id: "m-1",
-      year: "1883",
-      title: "Acta Fundacional Original",
+      year: "1910",
+      title: "Libro Oficial de Guardia informado Fallecimiento del Martir Jose Ciriaco Olivares Gutierrez",
       category: "Documentos",
-      description: "Libro de actas manuscrito firmado por los fundadores de la Primera Compañía el 11 de marzo de 1883.",
-      image: ""
+      description: "Libro de Oficial informado sobre el fallecimiento del mártir José Ciriaco Olivares Gutiérrez muerto en acto de servicio mientras se dirigia en el carro a vapor a un incendio en el poniente de la ciudad.",
+      image: "../assets/img/museo/libro-martir.jpeg"
     },
     {
       id: "m-2",
