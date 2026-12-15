@@ -86,7 +86,7 @@ window.BombaApp.DEFAULT_DATA = {
       title: "Libro Oficial de Guardia informado Fallecimiento del Martir Jose Ciriaco Olivares Gutierrez",
       category: "Documentos",
       description: "Libro de Oficial informado sobre el fallecimiento del mártir José Ciriaco Olivares Gutiérrez muerto en acto de servicio mientras se dirigia en el carro a vapor a un incendio en el poniente de la ciudad.",
-      image: "../assets/img/museo/libro-martir.jpeg"
+      image: "assets/img/museo/libro-martir.jpeg"
     },
     {
       id: "m-2",
