@@ -85,7 +85,7 @@ window.BombaApp.DEFAULT_DATA = {
       year: "1910",
       title: "Libro Oficial de Guardia informado Fallecimiento del Martir Jose Ciriaco Olivares Gutierrez",
       category: "Documentos",
-      description: "Libro de Oficial informado sobre el fallecimiento del mártir José Ciriaco Olivares Gutiérrez muerto en acto de servicio mientras se dirigia en el carro a vapor a un incendio en el poniente de la ciudad.",
+      description: "Oficio N.° 23 del 23 de septiembre de 1910, mediante el cual el Secretario General Antonio L. Almeyda informa al Superintendente del Cuerpo de Bomberos de Llaillai el sensible fallecimiento en actos del servicio del auxiliar don J. Ciriaco Olivares, citando a sus funerales para el domingo 25 de septiembre.",
       image: "assets/img/Museo/libro-martir.jpeg"
     },
     {
@@ -93,7 +93,7 @@ window.BombaApp.DEFAULT_DATA = {
       year: "1905",
       title: "Antiguo Cuartel de la Primera Compañia",
       category: "Antiguo Cuartel",
-      description: "Antiguo cuartel donde se desarrollaron las actividades de la primera compañía de bomberos, contaba con un campanario para alertar a los voluntarios y un patio de maniobras para los carros a vapor y a palanca.",
+      description: "Fotografía histórica del antiguo cuartel de la Primera Compañía. El inmueble destaca por su fachada de líneas neoclásicas, su portal de arcos en el primer nivel y su característica torre central coronada por un reloj, cúpula y mástil.",
       image: "assets/img/Museo/cuartel.jpeg"
     },
     {
@@ -101,7 +101,7 @@ window.BombaApp.DEFAULT_DATA = {
       year: "1883",
       title: "Primer Estandarte de la Primera Compañía, Tejido con hilo de oro y seda",
       category: "Patrimonio",
-      description: "Primer estandarte de la primera compañía de bomberos, tejido con hilo de oro y seda por las monjitas de Sagrado Corazón.",
+      description: "Primer estandarte oficial de la Primera Compañía «Bomba Aconcagua», confeccionado en terciopelo rojo con flecos y finos bordados en hilos de oro. Destaca su trabajo en alto relieve con el lema «Abnegación i Constancia» —con la grafía antigua— y su emblema central compuesto por un casco tradicional de bombero, pitones cruzados, laurel y una rama de palma.",
       image: "assets/img/Museo/estandarte.jpeg"
     }
   ],
