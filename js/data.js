@@ -151,10 +151,24 @@ window.BombaApp.DEFAULT_DATA = {
 
   firefighters: [
     { id: "f-1", name: "Arturo Rojas Espinoza", rank: "Honorario", specialty: "Tercer Comandante", },
-    { id: "f-2", name: "Voluntario Ejemplo 2", rank: "Honorario", specialty: "Maquinista B-1", regNumber: "Reg. 025" },
-    { id: "f-3", name: "Voluntario Ejemplo 3", rank: "Activo", specialty: "Rescate Vehicular R-1", regNumber: "Reg. 104" },
+    { id: "f-2", name: "Juan Herrera Lillo", rank: "Honorario", specialty: "Comandante Honorario" },
+    { id: "f-3", name: "Francisco Lillo Ramirez", rank: "Honorario", specialty: "Capitan" },
     { id: "f-4", name: "Voluntario Ejemplo 4", rank: "Activo", specialty: "Incendio Estructural", regNumber: "Reg. 118" },
     { id: "f-5", name: "Voluntario Ejemplo 5", rank: "Activo", specialty: "Operador C-1", regNumber: "Reg. 129" },
-    { id: "f-6", name: "Postulante Ejemplo 6", rank: "Aspirante", specialty: "En Formación Inicial", regNumber: "Asp. 004" }
+    { id: "f-6", name: "Postulante Ejemplo 6", rank: "Aspirante", specialty: "En Formación Inicial", regNumber: "Asp. 004" },
+    { id: "f-6", name: "Postulante Ejemplo 6", rank: "Aspirante", specialty: "En Formación Inicial", regNumber: "Asp. 004" },
+    { id: "f-6", name: "Postulante Ejemplo 6", rank: "Aspirante", specialty: "En Formación Inicial", regNumber: "Asp. 004" },
+    { id: "f-6", name: "Postulante Ejemplo 6", rank: "Aspirante", specialty: "En Formación Inicial", regNumber: "Asp. 004" },
+    { id: "f-6", name: "Postulante Ejemplo 6", rank: "Aspirante", specialty: "En Formación Inicial", regNumber: "Asp. 004" },
+    { id: "f-6", name: "Postulante Ejemplo 6", rank: "Aspirante", specialty: "En Formación Inicial", regNumber: "Asp. 004" },
+    { id: "f-6", name: "Postulante Ejemplo 6", rank: "Aspirante", specialty: "En Formación Inicial", regNumber: "Asp. 004" },
+    { id: "f-6", name: "Postulante Ejemplo 6", rank: "Aspirante", specialty: "En Formación Inicial", regNumber: "Asp. 004" },
+    { id: "f-6", name: "Postulante Ejemplo 6", rank: "Aspirante", specialty: "En Formación Inicial", regNumber: "Asp. 004" },
+    { id: "f-6", name: "Postulante Ejemplo 6", rank: "Aspirante", specialty: "En Formación Inicial", regNumber: "Asp. 004" },
+    { id: "f-6", name: "Postulante Ejemplo 6", rank: "Aspirante", specialty: "En Formación Inicial", regNumber: "Asp. 004" },
+    { id: "f-6", name: "Postulante Ejemplo 6", rank: "Aspirante", specialty: "En Formación Inicial", regNumber: "Asp. 004" },
+    { id: "f-6", name: "Postulante Ejemplo 6", rank: "Aspirante", specialty: "En Formación Inicial", regNumber: "Asp. 004" },
+    { id: "f-6", name: "Postulante Ejemplo 6", rank: "Aspirante", specialty: "En Formación Inicial", regNumber: "Asp. 004" },
+
   ]
 };
