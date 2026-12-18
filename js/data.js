@@ -192,12 +192,7 @@ window.BombaApp.DEFAULT_DATA = {
     { id: "f-35", name: "Sofia Guamparito Salinas", rank: "Activo", specialty: "Bombero",  },
     { id: "f-35", name: "Maximiliano Pinilla Espinoza", rank: "Activo", specialty: "Bombero",  },
     { id: "f-35", name: "Esteban Yañez Llaipen", rank: "Activo", specialty: "Bombero",  },
-    { id: "f-35", name: "Cristobal Palma Ortiz", rank: "Activo", specialty: "Aspirante",  },
-
-
-
-
-
+    { id: "f-35", name: "Cristobal Palma Ortiz", rank: "Aspirante", specialty: "Aspirante",  },
 
 
   ]
