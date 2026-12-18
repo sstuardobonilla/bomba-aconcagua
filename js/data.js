@@ -185,6 +185,17 @@ window.BombaApp.DEFAULT_DATA = {
     { id: "f-33", name: "Guillermo Borquez Molina", rank: "Activo", specialty: "Bombero",  },
     { id: "f-34", name: "Antonia Puentes Aballay", rank: "Activo", specialty: "Bombero",  },
     { id: "f-35", name: "Eymar Aguirre Muñoz", rank: "Activo", specialty: "Bombero",  },
+    { id: "f-35", name: "Nicolas Donoso Ortiz", rank: "Activo", specialty: "Bombero",  },
+    { id: "f-35", name: "Katherine Leiva de la Barrera", rank: "Activo", specialty: "Bombero",  },
+    { id: "f-35", name: "Nicole Contreras Lopez", rank: "Activo", specialty: "Bombero",  },
+    { id: "f-35", name: "Victoria Pavez Chacoff", rank: "Activo", specialty: "Bombero",  },
+    { id: "f-35", name: "Sofia Guamparito Salinas", rank: "Activo", specialty: "Bombero",  },
+    { id: "f-35", name: "Maximiliano Pinilla Espinoza", rank: "Activo", specialty: "Bombero",  },
+    { id: "f-35", name: "Esteban Yañez Llaipen", rank: "Activo", specialty: "Bombero",  },
+    { id: "f-35", name: "Cristobal Palma Ortiz", rank: "Activo", specialty: "Aspirante",  },
+
+
+
 
 
 
